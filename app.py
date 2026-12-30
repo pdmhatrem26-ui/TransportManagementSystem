@@ -33,8 +33,14 @@ from services.driver_management_service import (
     update_driver
 )
 
+
+from flask_wtf.csrf import CSRFProtect
+
 app = Flask(__name__)
 app.config.from_object(Config)
+
+# Enable CSRF protection
+csrf = CSRFProtect(app)
 
 # Initialize database
 init_db()

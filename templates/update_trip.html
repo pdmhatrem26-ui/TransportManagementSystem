@@ -25,6 +25,7 @@
     {% endwith %}
 
     <form method="POST">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <label for="status">Update Trip Status:</label>
 
