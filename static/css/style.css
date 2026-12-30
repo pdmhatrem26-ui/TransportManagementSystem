@@ -70,3 +70,23 @@ label {
     margin-top: 10px;
     font-weight: bold;
 }
+
+.status-pending {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.status-assigned {
+    color: #1769aa;
+    font-weight: bold;
+}
+
+.status-transit {
+    color: #7c3aed;
+    font-weight: bold;
+}
+
+.status-delivered {
+    color: #15803d;
+    font-weight: bold;
+}

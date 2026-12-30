@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Track Trip Status - TMS</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>Track Trip Status</h1>
+
+    <p>View the latest information about your transport requests.</p>
+
+    {% if trips %}
+
+        {% for trip in trips %}
+
+            <div class="request-card">
+
+                <h2>Transport Request #{{ trip.id }}</h2>
+
+                <p>
+                    <b>Pickup Location:</b>
+                    {{ trip.pickup }}
+                </p>
+
+                <p>
+                    <b>Destination:</b>
+                    {{ trip.destination }}
+                </p>
+
+                <p>
+                    <b>Travel Date:</b>
+                    {{ trip.travel_date }}
+                </p>
+
+                <p>
+                    <b>Description:</b>
+                    {{ trip.description or "Not provided" }}
+                </p>
+
+                <hr>
+
+                <h3>Assignment Details</h3>
+
+                <p>
+                    <b>Driver:</b>
+                    {{ trip.driver_name or "Not assigned yet" }}
+                </p>
+
+                <p>
+                    <b>Vehicle Number:</b>
+                    {{ trip.vehicle_number or "Not assigned yet" }}
+                </p>
+
+                <p>
+                    <b>Vehicle Type:</b>
+                    {{ trip.vehicle_type or "Not assigned yet" }}
+                </p>
+
+                <hr>
+
+                <h3>Current Trip Status</h3>
+
+                {% if trip.status == "Pending" %}
+
+                    <p class="status-pending">
+                        Pending - Waiting for assignment
+                    </p>
+
+                {% elif trip.status == "Assigned" %}
+
+                    <p class="status-assigned">
+                        Assigned - Driver and vehicle allocated
+                    </p>
+
+                {% elif trip.status == "In Transit" %}
+
+                    <p class="status-transit">
+                        In Transit
+                    </p>
+
+                {% elif trip.status == "Delivered" %}
+
+                    <p class="status-delivered">
+                        Delivered Successfully
+                    </p>
+
+                {% else %}
+
+                    <p>{{ trip.status }}</p>
+
+                {% endif %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You have not created any transport requests yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
