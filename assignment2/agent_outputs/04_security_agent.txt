@@ -1,0 +1,68 @@
+# SECURITY AGENT
+
+## INPUT PROMPT
+
+You are the Security Agent for a Transport Management System developed using Python Flask, SQLite, HTML, CSS and JavaScript.
+
+The system has implemented the following services:
+
+1. UC-07 – Update Trip / Record Delivery
+2. UC-03 – Manage Drivers
+
+Your task is to perform a security review of these services and their related Flask routes.
+
+### Security checks to perform
+
+1. **Authentication and Authorization**
+   - Only logged-in drivers should access driver trip pages.
+   - Drivers should only view and update their own assigned trips.
+   - Only administrators should access driver management pages.
+   - Customers and other unauthorized users should not access restricted routes.
+
+2. **SQL Injection Prevention**
+   - Check whether SQL queries use parameterized statements.
+   - Identify any unsafe SQL query construction.
+
+3. **Password Security**
+   - Check whether driver passwords are stored as hashes.
+   - Ensure password validation is implemented.
+   - Check password update functionality.
+
+4. **Input Validation**
+   - Validate driver name and email.
+   - Prevent duplicate email registration.
+   - Check password length requirements.
+   - Validate trip status updates.
+
+5. **Trip Management Security**
+   - Ensure drivers cannot update another driver's trip.
+   - Allow only valid status transitions:
+     Assigned → In Transit → Delivered.
+   - Ensure delivery details are mandatory when marking a trip as Delivered.
+
+6. **Application Security**
+   - Check Flask session configuration and secret key handling.
+   - Check whether forms have CSRF protection.
+   - Check route decorators and access control.
+
+### Expected Output
+
+Provide:
+- Security findings.
+- Identified vulnerabilities or weaknesses.
+- Risk level of each finding.
+- Recommended fixes.
+- Code files that need modification.
+- Final security review summary.
+
+Do not claim that a vulnerability has been fixed unless the code has actually been updated and tested.
+
+## SECURITY AGENT OUTPUT
+
+Status: Security review initiated.
+
+The Security Agent will inspect the authentication system, driver service, driver management service, Flask routes and application configuration.
+
+The review will identify weaknesses and recommend suitable fixes before the final Reviewer Agent evaluation.
+
+**Implementation status:** Pending security inspection and fixes.

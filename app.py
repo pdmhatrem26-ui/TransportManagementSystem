@@ -149,7 +149,7 @@ def dashboard():
 # LOGOUT
 # ==========================================
 
-@app.route("/logout")
+@app.route("/logout", methods=["POST"])
 @login_required
 def logout():
 
@@ -157,7 +157,6 @@ def logout():
     flash("You have been logged out.")
 
     return redirect(url_for("login"))
-
 
 # ==========================================
 # UC-04: CREATE TRANSPORT REQUEST

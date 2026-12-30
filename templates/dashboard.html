@@ -87,9 +87,9 @@
 
         <br>
 
-        <a href="{{ url_for('logout') }}">
-            Logout
-        </a>
+        <form action="{{ url_for('logout') }}" method="POST">
+         <button type="submit">Logout</button>
+        </form>
 
     </div>
 
