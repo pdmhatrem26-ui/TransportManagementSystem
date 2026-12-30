@@ -6,6 +6,11 @@ from functools import wraps
 from config import Config
 from database import init_db, get_db_connection
 
+from services.transport_service import (
+    create_transport_request,
+    get_customer_requests
+)
+
 app = Flask(__name__)
 app.config.from_object(Config)
 
@@ -20,7 +25,9 @@ def login_required(function):
         if "user_id" not in session:
             flash("Please login first.")
             return redirect(url_for("login"))
+
         return function(*args, **kwargs)
+
     return wrapper
 
 
@@ -29,6 +36,7 @@ def role_required(*allowed_roles):
     def decorator(function):
         @wraps(function)
         def wrapper(*args, **kwargs):
+
             if "role" not in session:
                 flash("Please login first.")
                 return redirect(url_for("login"))
@@ -38,13 +46,16 @@ def role_required(*allowed_roles):
                 return redirect(url_for("dashboard"))
 
             return function(*args, **kwargs)
+
         return wrapper
+
     return decorator
 
 
 # Home page
 @app.route("/")
 def home():
+
     if "user_id" in session:
         return redirect(url_for("dashboard"))
 
@@ -124,22 +135,14 @@ def create_request():
             flash("Please fill in all required fields.")
             return redirect(url_for("create_request"))
 
-        conn = get_db_connection()
-
-        conn.execute("""
-            INSERT INTO transport_requests
-            (customer_id, pickup, destination, travel_date, description)
-            VALUES (?, ?, ?, ?, ?)
-        """, (
+        # Call the service function
+        create_transport_request(
             session["user_id"],
             pickup,
             destination,
             travel_date,
             description
-        ))
-
-        conn.commit()
-        conn.close()
+        )
 
         flash("Transport request created successfully!")
 
@@ -154,16 +157,8 @@ def create_request():
 @role_required("customer")
 def my_requests():
 
-    conn = get_db_connection()
-
-    requests_list = conn.execute("""
-        SELECT *
-        FROM transport_requests
-        WHERE customer_id = ?
-        ORDER BY id DESC
-    """, (session["user_id"],)).fetchall()
-
-    conn.close()
+    # Retrieve requests using the service function
+    requests_list = get_customer_requests(session["user_id"])
 
     return render_template(
         "my_requests.html",
@@ -306,6 +301,7 @@ def track_trips():
         "track_trips.html",
         trips=trips
     )
+
 
 # Example role-protected routes
 @app.route("/customer")
