@@ -19,7 +19,7 @@ from services.assignment_service import (
     get_all_drivers,
     get_available_vehicles
 )
-
+from services.tracking_service import get_customer_trips
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -247,40 +247,13 @@ def assign_transport():
 @role_required("customer")
 def track_trips():
 
-    conn = get_db_connection()
-
-    trips = conn.execute("""
-        SELECT
-            tr.id,
-            tr.pickup,
-            tr.destination,
-            tr.travel_date,
-            tr.description,
-            tr.status,
-            u.name AS driver_name,
-            v.vehicle_number,
-            v.vehicle_type
-
-        FROM transport_requests tr
-
-        LEFT JOIN users u
-        ON tr.driver_id = u.id
-
-        LEFT JOIN vehicles v
-        ON tr.vehicle_id = v.id
-
-        WHERE tr.customer_id = ?
-
-        ORDER BY tr.id DESC
-    """, (session["user_id"],)).fetchall()
-
-    conn.close()
+    # Retrieve trip information using tracking service
+    trips = get_customer_trips(session["user_id"])
 
     return render_template(
         "track_trips.html",
         trips=trips
     )
-
 
 # ==========================================
 # ROLE-BASED ACCESS TEST ROUTES
