@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assign Driver and Vehicle</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <h1>Assign Driver and Vehicle</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <h2>Transport Requests</h2>
+
+    {% if requests_list %}
+
+        {% for item in requests_list %}
+
+            <div class="request-card">
+
+                <h3>Request #{{ item.id }}</h3>
+
+                <p><b>Customer:</b> {{ item.customer_name }}</p>
+
+                <p><b>Pickup:</b> {{ item.pickup }}</p>
+
+                <p><b>Destination:</b> {{ item.destination }}</p>
+
+                <p><b>Travel Date:</b> {{ item.travel_date }}</p>
+
+                <p><b>Status:</b> {{ item.status }}</p>
+
+                {% if item.status == "Pending" %}
+
+                    <form method="POST">
+
+                        <input type="hidden"
+                               name="request_id"
+                               value="{{ item.id }}">
+
+                        <label>Select Driver</label>
+
+                        <select name="driver_id" required>
+
+                            <option value="">Choose Driver</option>
+
+                            {% for driver in drivers %}
+
+                                <option value="{{ driver.id }}">
+                                    {{ driver.name }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <br><br>
+
+                        <label>Select Vehicle</label>
+
+                        <select name="vehicle_id" required>
+
+                            <option value="">Choose Vehicle</option>
+
+                            {% for vehicle in vehicles %}
+
+                                <option value="{{ vehicle.id }}">
+                                    {{ vehicle.vehicle_number }}
+                                    ({{ vehicle.vehicle_type }})
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <br><br>
+
+                        <button type="submit">
+                            Assign Driver and Vehicle
+                        </button>
+
+                    </form>
+
+                    {% if not drivers or not vehicles %}
+                        <p class="message">
+                            No available drivers or vehicles.
+                        </p>
+                    {% endif %}
+
+                {% else %}
+
+                    <p>Assignment already completed.</p>
+
+                {% endif %}
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No transport requests found.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Transport Requests</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <h1>My Transport Requests</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    {% if requests_list %}
+
+        {% for item in requests_list %}
+
+            <div class="request-card">
+
+                <h3>Request #{{ item.id }}</h3>
+
+                <p><b>Pickup:</b> {{ item.pickup }}</p>
+
+                <p><b>Destination:</b> {{ item.destination }}</p>
+
+                <p><b>Travel Date:</b> {{ item.travel_date }}</p>
+
+                <p><b>Description:</b> {{ item.description or "Not provided" }}</p>
+
+                <p><b>Status:</b> {{ item.status }}</p>
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You have not created any transport requests yet.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('create_request') }}">Create New Request</a>
+
+    <br><br>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>
