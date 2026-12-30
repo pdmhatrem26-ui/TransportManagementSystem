@@ -1,0 +1,140 @@
+# REVIEWER AGENT
+
+## INPUT PROMPT
+
+You are the Reviewer Agent for a Transport Management System developed using Python Flask, SQLite, HTML, CSS and JavaScript.
+
+The project was developed using a multi-agent development workflow consisting of:
+
+1. Planner Agent
+2. Developer Agent
+3. Test Agent
+4. Security Agent
+5. Reviewer Agent
+
+The following two services were implemented as part of Assignment 2:
+
+- UC-07: Update Trip / Record Delivery
+- UC-03: Manage Drivers
+
+### Your Review Responsibilities
+
+**1. Requirement Verification**
+
+Check whether UC-07 and UC-03 satisfy the requirements defined by the Planner Agent.
+
+**2. Code Quality**
+
+Review:
+- Separation of business logic into service files.
+- Code readability and organization.
+- Reusability of functions.
+- Proper database connection handling.
+- Parameterized SQL queries.
+
+**3. Functional Verification**
+
+For UC-07:
+- Drivers can view their assigned trips.
+- Drivers can update trip status.
+- Drivers can record delivery details.
+- Drivers cannot modify another driver's trips.
+
+For UC-03:
+- Administrators can view registered drivers.
+- Administrators can add drivers.
+- Administrators can edit driver details.
+- Duplicate email addresses are rejected.
+- Invalid input is rejected.
+
+**4. Security Verification**
+
+Check:
+- Authentication and role-based authorization.
+- Password hashing and validation.
+- Environment-based Flask secret key.
+- CSRF protection.
+- Driver ownership validation.
+- Input validation and SQL injection prevention.
+
+**5. Multi-Agent Workflow Verification**
+
+Verify whether the Planner, Developer, Test and Security Agents have completed their assigned responsibilities.
+
+### Expected Output
+
+Provide:
+- Overall project review.
+- Requirement verification.
+- Code quality assessment.
+- Functional review.
+- Security review.
+- Identified remaining improvements.
+- Final recommendation.
+- Final project status.
+
+Do not claim that unverified tests or security checks have passed.
+
+---
+
+## REVIEWER AGENT OUTPUT
+
+### 1. Project Overview
+
+The Transport Management System was extended by implementing two additional services using a multi-agent development workflow.
+
+### 2. Requirement Verification
+
+**UC-07: Update Trip / Record Delivery**
+
+- Drivers can view their assigned trips.
+- Drivers can update trip status from Assigned to In Transit.
+- Drivers can update trip status from In Transit to Delivered.
+- Delivery details are required when marking a trip as Delivered.
+- Drivers are restricted to their own assigned trips.
+
+**UC-03: Manage Drivers**
+
+- Administrators can view registered drivers.
+- Administrators can add new drivers.
+- Administrators can edit existing driver information.
+- Duplicate email addresses are rejected.
+- Invalid email addresses and short passwords are rejected.
+
+### 3. Code Quality Review
+
+- Business logic is separated into service files.
+- Parameterized SQL queries are used.
+- Database connections are closed after operations.
+- Passwords are hashed using Werkzeug.
+- Flask routes use authentication and authorization decorators.
+
+### 4. Security Review
+
+The following security improvements were implemented:
+
+- Role-based access control.
+- Driver ownership validation.
+- Password hashing.
+- Email and password validation.
+- Flask secret key loaded through environment variables.
+- Logout changed from GET to POST.
+- CSRF protection enabled using Flask-WTF.
+- CSRF tokens added to the application forms.
+
+### 5. Remaining Recommendations
+
+- Disable Flask debug mode in production.
+- Use a strong, randomly generated secret key in deployment.
+- Perform complete regression testing after security changes.
+- Maintain proper backup and database management.
+
+### 6. Final Review Conclusion
+
+The implementation of UC-07 and UC-03 follows the planned requirements and the multi-agent development approach.
+
+The Planner Agent prepared the implementation plan, the Developer Agent implemented the services, the Test Agent prepared functional test cases, and the Security Agent introduced security improvements.
+
+The project is considered ready for final submission, subject to successful completion of the final regression tests and verification of the application configuration.
+
+**REVIEW STATUS: CONDITIONALLY APPROVED**
