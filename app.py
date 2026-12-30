@@ -6,10 +6,20 @@ from functools import wraps
 from config import Config
 from database import init_db, get_db_connection
 
+# Import Transport Request Service
 from services.transport_service import (
     create_transport_request,
     get_customer_requests
 )
+
+# Import Assignment Service
+from services.assignment_service import (
+    assign_driver_vehicle,
+    get_all_transport_requests,
+    get_all_drivers,
+    get_available_vehicles
+)
+
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -18,10 +28,14 @@ app.config.from_object(Config)
 init_db()
 
 
-# Authentication decorator
+# ==========================================
+# AUTHENTICATION
+# ==========================================
+
 def login_required(function):
     @wraps(function)
     def wrapper(*args, **kwargs):
+
         if "user_id" not in session:
             flash("Please login first.")
             return redirect(url_for("login"))
@@ -31,7 +45,10 @@ def login_required(function):
     return wrapper
 
 
-# Authorization decorator
+# ==========================================
+# AUTHORIZATION
+# ==========================================
+
 def role_required(*allowed_roles):
     def decorator(function):
         @wraps(function)
@@ -52,7 +69,10 @@ def role_required(*allowed_roles):
     return decorator
 
 
-# Home page
+# ==========================================
+# HOME PAGE
+# ==========================================
+
 @app.route("/")
 def home():
 
@@ -62,7 +82,10 @@ def home():
     return redirect(url_for("login"))
 
 
-# Login
+# ==========================================
+# LOGIN
+# ==========================================
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
@@ -95,7 +118,10 @@ def login():
     return render_template("login.html")
 
 
-# Dashboard
+# ==========================================
+# DASHBOARD
+# ==========================================
+
 @app.route("/dashboard")
 @login_required
 def dashboard():
@@ -107,7 +133,10 @@ def dashboard():
     )
 
 
-# Logout
+# ==========================================
+# LOGOUT
+# ==========================================
+
 @app.route("/logout")
 @login_required
 def logout():
@@ -118,7 +147,10 @@ def logout():
     return redirect(url_for("login"))
 
 
-# Create Transport Request
+# ==========================================
+# UC-04: CREATE TRANSPORT REQUEST
+# ==========================================
+
 @app.route("/create-request", methods=["GET", "POST"])
 @login_required
 @role_required("customer")
@@ -135,7 +167,6 @@ def create_request():
             flash("Please fill in all required fields.")
             return redirect(url_for("create_request"))
 
-        # Call the service function
         create_transport_request(
             session["user_id"],
             pickup,
@@ -151,13 +182,15 @@ def create_request():
     return render_template("create_request.html")
 
 
-# View Customer Requests
+# ==========================================
+# VIEW CUSTOMER REQUESTS
+# ==========================================
+
 @app.route("/my-requests")
 @login_required
 @role_required("customer")
 def my_requests():
 
-    # Retrieve requests using the service function
     requests_list = get_customer_requests(session["user_id"])
 
     return render_template(
@@ -166,13 +199,14 @@ def my_requests():
     )
 
 
-# Assign Driver and Vehicle
+# ==========================================
+# UC-05: ASSIGN DRIVER AND VEHICLE
+# ==========================================
+
 @app.route("/assign-transport", methods=["GET", "POST"])
 @login_required
 @role_required("manager")
 def assign_transport():
-
-    conn = get_db_connection()
 
     if request.method == "POST":
 
@@ -180,79 +214,21 @@ def assign_transport():
         driver_id = request.form["driver_id"]
         vehicle_id = request.form["vehicle_id"]
 
-        # Check whether the request exists
-        transport = conn.execute("""
-            SELECT * FROM transport_requests
-            WHERE id = ?
-        """, (request_id,)).fetchone()
+        # Call assignment service
+        success, message = assign_driver_vehicle(
+            request_id,
+            driver_id,
+            vehicle_id
+        )
 
-        # Check whether the selected user is a driver
-        driver = conn.execute("""
-            SELECT * FROM users
-            WHERE id = ? AND role = 'driver'
-        """, (driver_id,)).fetchone()
+        flash(message)
 
-        # Check whether the vehicle is available
-        vehicle = conn.execute("""
-            SELECT * FROM vehicles
-            WHERE id = ? AND availability = 'Available'
-        """, (vehicle_id,)).fetchone()
-
-        if not transport or transport["status"] != "Pending":
-            flash("Invalid or already assigned transport request.")
-
-        elif not driver:
-            flash("Please select a valid driver.")
-
-        elif not vehicle:
-            flash("Selected vehicle is not available.")
-
-        else:
-            conn.execute("""
-                UPDATE transport_requests
-                SET driver_id = ?,
-                    vehicle_id = ?,
-                    status = 'Assigned'
-                WHERE id = ?
-            """, (driver_id, vehicle_id, request_id))
-
-            conn.execute("""
-                UPDATE vehicles
-                SET availability = 'Assigned'
-                WHERE id = ?
-            """, (vehicle_id,))
-
-            conn.commit()
-            flash("Driver and vehicle assigned successfully!")
-
-        conn.close()
         return redirect(url_for("assign_transport"))
 
-    # Get all transport requests
-    requests_list = conn.execute("""
-        SELECT tr.*, u.name AS customer_name
-        FROM transport_requests tr
-        JOIN users u ON tr.customer_id = u.id
-        ORDER BY tr.id DESC
-    """).fetchall()
-
-    # Get available drivers
-    drivers = conn.execute("""
-        SELECT id, name
-        FROM users
-        WHERE role = 'driver'
-        ORDER BY name
-    """).fetchall()
-
-    # Get available vehicles
-    vehicles = conn.execute("""
-        SELECT id, vehicle_number, vehicle_type
-        FROM vehicles
-        WHERE availability = 'Available'
-        ORDER BY vehicle_number
-    """).fetchall()
-
-    conn.close()
+    # Retrieve information through service functions
+    requests_list = get_all_transport_requests()
+    drivers = get_all_drivers()
+    vehicles = get_available_vehicles()
 
     return render_template(
         "assign_transport.html",
@@ -262,7 +238,10 @@ def assign_transport():
     )
 
 
-# Track Trip Status
+# ==========================================
+# UC-06: TRACK TRIP STATUS
+# ==========================================
+
 @app.route("/track-trips")
 @login_required
 @role_required("customer")
@@ -303,7 +282,10 @@ def track_trips():
     )
 
 
-# Example role-protected routes
+# ==========================================
+# ROLE-BASED ACCESS TEST ROUTES
+# ==========================================
+
 @app.route("/customer")
 @login_required
 @role_required("customer")
@@ -331,6 +313,10 @@ def admin_page():
 def driver_page():
     return "Driver access granted!"
 
+
+# ==========================================
+# RUN APPLICATION
+# ==========================================
 
 if __name__ == "__main__":
     app.run(debug=True)
