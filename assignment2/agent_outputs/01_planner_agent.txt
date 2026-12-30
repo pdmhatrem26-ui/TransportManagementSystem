@@ -1,0 +1,214 @@
+
+==================================================
+             PLANNER AGENT
+       TRANSPORT MANAGEMENT SYSTEM
+==================================================
+
+INPUT PROMPT:
+
+You are the Planner Agent for a Transport Management
+System developed using Python Flask, SQLite, HTML,
+CSS and JavaScript.
+
+The project already implements:
+
+1. User Authentication and Authorization
+2. Create Transport Request
+3. Assign Driver and Vehicle
+4. Track Trip Status
+
+Your task is to plan the implementation of two
+additional services.
+
+SERVICE 5:
+UC-07 – Update Trip / Record Delivery
+
+- Allow logged-in drivers to view their assigned trips.
+- Allow drivers to update trip status.
+- Support statuses: Assigned, In Transit and Delivered.
+- Allow drivers to enter delivery details.
+- Only the assigned driver can update their trip.
+
+SERVICE 6:
+UC-03 – Manage Drivers
+
+- Allow administrators to view all drivers.
+- Allow administrators to add new drivers.
+- Allow administrators to update driver information.
+- Allow administrators to manage driver records.
+
+Prepare:
+
+1. Functional requirements.
+2. Database changes required.
+3. Backend files and routes to create or modify.
+4. Frontend pages required.
+5. Authentication and authorization requirements.
+6. Validation rules.
+7. Testing requirements.
+8. Implementation sequence.
+
+Do not write code. Produce only a clear development plan.
+
+
+==================================================
+              PLANNER AGENT OUTPUT
+==================================================
+
+1. FUNCTIONAL REQUIREMENTS
+
+SERVICE 5: UC-07 – Update Trip / Record Delivery
+
+- Drivers should be able to view trips assigned to them.
+- Drivers should be able to update trip status.
+- Drivers can change status from Assigned to In Transit.
+- Drivers can change status from In Transit to Delivered.
+- Drivers must enter delivery details before marking
+  a trip as Delivered.
+- Drivers should only be able to update their own trips.
+
+SERVICE 6: UC-03 – Manage Drivers
+
+- Administrators should be able to view all drivers.
+- Administrators should be able to add new drivers.
+- Administrators should be able to edit driver details.
+- Administrators should be able to manage driver records.
+
+2. DATABASE CHANGES REQUIRED
+
+- Reuse the existing users table to store driver records.
+- Reuse the existing transport_requests table to store
+  trip status and delivery details.
+- No new database table is required for these services.
+- Passwords of newly registered drivers must be stored
+  as hashed passwords.
+
+3. BACKEND FILES AND ROUTES
+
+New service files:
+
+- services/driver_service.py
+- services/driver_management_service.py
+
+Existing file to modify:
+
+- app.py
+
+Proposed Flask routes:
+
+- /driver-trips
+- /update-trip/<int:trip_id>
+- /manage-drivers
+- /add-driver
+- /edit-driver/<int:driver_id>
+
+4. FRONTEND PAGES REQUIRED
+
+The following HTML templates will be created:
+
+- driver_trips.html
+- update_trip.html
+- manage_drivers.html
+- edit_driver.html
+
+These pages will allow drivers to view and update
+their trips and administrators to manage driver records.
+
+5. AUTHENTICATION AND AUTHORIZATION
+
+- Only logged-in drivers can access driver trip pages.
+- Only logged-in administrators can manage drivers.
+- Drivers cannot update trips assigned to other drivers.
+- Unauthorized users should be redirected or shown
+  an access-denied message.
+- Passwords must be securely hashed.
+
+6. VALIDATION RULES
+
+- Required fields must not be empty.
+- Email addresses must be valid and unique.
+- Trip status must follow the permitted status sequence.
+- Delivery details are compulsory when marking a trip
+  as Delivered.
+- Drivers can only update trips assigned to them.
+- Only valid driver records can be edited.
+
+7. TESTING REQUIREMENTS
+
+SERVICE 5:
+
+- Check whether drivers can view their assigned trips.
+- Check whether drivers can update trip status.
+- Verify delivery details are saved.
+- Verify that drivers cannot update another driver's trip.
+- Verify that invalid status changes are rejected.
+
+SERVICE 6:
+
+- Verify that administrators can view all drivers.
+- Verify that administrators can add a new driver.
+- Verify that administrators can edit driver details.
+- Test duplicate email validation.
+- Verify that non-administrators cannot access
+  driver management pages.
+
+8. IMPLEMENTATION SEQUENCE
+
+Step 1: Implement UC-07 – Update Trip / Record Delivery.
+
+Step 2: Create the driver service file and required
+        Flask routes.
+
+Step 3: Create the driver trip HTML pages.
+
+Step 4: Test driver trip viewing and status updates.
+
+Step 5: Implement UC-03 – Manage Drivers.
+
+Step 6: Create the driver management service and
+        required Flask routes.
+
+Step 7: Create the driver management HTML pages.
+
+Step 8: Test adding, viewing and editing drivers.
+
+Step 9: Perform security checks.
+
+Step 10: Review the complete implementation and
+         update the GitHub repository.
+
+
+==================================================
+              PLANNER AGENT SUMMARY
+==================================================
+
+Service 5:
+UC-07 – Update Trip / Record Delivery
+
+Service 6:
+UC-03 – Manage Drivers
+
+Database:
+Reuse existing users and transport_requests tables.
+
+Backend:
+Add driver_service.py and
+driver_management_service.py.
+
+Frontend:
+Add driver trip and driver management pages.
+
+Authorization:
+Driver-only and administrator-only routes.
+
+Validation:
+Required fields, valid statuses, unique email
+addresses and trip ownership checks.
+
+Testing:
+Test successful operations, invalid inputs and
+unauthorized access.
+
+IMPLEMENTATION STATUS:
+Planning completed. Ready for Developer Agent.
+==================================================

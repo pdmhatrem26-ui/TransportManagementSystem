@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Trip - TMS</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <h1>Update Trip / Record Delivery</h1>
+
+    <h3>Trip #{{ trip.id }}</h3>
+
+    <p><strong>Pickup:</strong> {{ trip.pickup }}</p>
+    <p><strong>Destination:</strong> {{ trip.destination }}</p>
+    <p><strong>Current Status:</strong> {{ trip.status }}</p>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label for="status">Update Trip Status:</label>
+
+        <select name="status" id="status" required>
+
+            {% if trip.status == "Assigned" %}
+                <option value="In Transit">In Transit</option>
+
+            {% elif trip.status == "In Transit" %}
+                <option value="Delivered">Delivered</option>
+            {% endif %}
+
+        </select>
+
+        <br><br>
+
+        <label for="delivery_details">
+            Delivery Details:
+        </label>
+
+        <textarea
+            name="delivery_details"
+            id="delivery_details"
+            placeholder="Enter delivery details (required when marking Delivered)"
+            rows="4"
+        ></textarea>
+
+        <br><br>
+
+        <button type="submit">Update Trip</button>
+
+    </form>
+
+    <br>
+
+    <a href="{{ url_for('driver_trips') }}">Back to My Trips</a>
+
+</div>
+
+</body>
+</html>

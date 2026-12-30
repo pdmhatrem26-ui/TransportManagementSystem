@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Driver - TMS</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <h1>Add New Driver</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Driver Name:</label>
+        <input type="text"
+               name="name"
+               placeholder="Enter driver name"
+               required>
+
+        <label>Email Address:</label>
+        <input type="email"
+               name="email"
+               placeholder="Enter email address"
+               required>
+
+        <label>Password:</label>
+        <input type="password"
+               name="password"
+               placeholder="Enter password"
+               minlength="8"
+               required>
+
+        <button type="submit">Add Driver</button>
+
+    </form>
+
+    <br>
+    <a href="{{ url_for('manage_drivers') }}">Back to Manage Drivers</a>
+
+</div>
+
+</body>
+</html>

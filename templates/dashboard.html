@@ -62,20 +62,26 @@
 
         <!-- Administrator Dashboard -->
         {% elif role == "admin" %}
+    <h3>Administrator Dashboard</h3>
+    <p>You have administrator access.</p>
 
-            <h3>Administrator Dashboard</h3>
+    <br>
 
-            <p>You have administrator access.</p>
+    <a href="{{ url_for('manage_drivers') }}">
+        Manage Drivers
+    </a>
 
 
-        <!-- Driver Dashboard -->
         {% elif role == "driver" %}
+    <h3>Driver Dashboard</h3>
+    <p>You can view and update your assigned trips.</p>
 
-            <h3>Driver Dashboard</h3>
+    <br>
 
-            <p>You can view and update your assigned trips.</p>
-
-        {% endif %}
+    <a href="{{ url_for('driver_trips') }}">
+        View My Assigned Trips
+    </a>
+{% endif %}
 
         <hr>
 

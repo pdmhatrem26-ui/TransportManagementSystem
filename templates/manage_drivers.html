@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manage Drivers - TMS</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <h1>Manage Drivers</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p class="message">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <a href="{{ url_for('add_new_driver') }}">
+        Add New Driver
+    </a>
+
+    <hr>
+
+    {% if drivers %}
+
+        {% for driver in drivers %}
+
+            <div class="request-card">
+
+                <h3>{{ driver.name }}</h3>
+
+                <p><strong>Driver ID:</strong> {{ driver.id }}</p>
+
+                <p><strong>Email:</strong> {{ driver.email }}</p>
+
+                <a href="{{ url_for('edit_driver', driver_id=driver.id) }}">
+                    Edit Driver
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No drivers registered yet.</p>
+
+    {% endif %}
+
+    <br>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

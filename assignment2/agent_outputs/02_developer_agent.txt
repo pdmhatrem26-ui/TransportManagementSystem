@@ -1,0 +1,71 @@
+
+DEVELOPER AGENT
+
+INPUT PROMPT:
+
+You are the Developer Agent for a Transport Management System
+built using Python Flask and SQLite.
+
+Implement UC-07: Update Trip / Record Delivery.
+
+Existing database table: transport_requests
+
+Relevant columns:
+- id
+- customer_id
+- driver_id
+- pickup
+- destination
+- travel_date
+- status
+- delivery_details
+
+Requirements:
+
+1. A logged-in driver must be able to view trips assigned to them.
+2. A driver must only be able to update their own assigned trips.
+3. Drivers must be able to change status from Assigned to In Transit.
+4. Drivers must be able to change status from In Transit to Delivered.
+5. Drivers must enter delivery details when marking a trip Delivered.
+6. Reject invalid status changes and unauthorized updates.
+7. Use parameterized SQL queries.
+8. Keep database operations in a separate service file.
+
+Create:
+- services/driver_service.py
+- Required Flask routes in app.py
+- Required HTML templates.
+
+Do not modify existing services unnecessarily.
+Explain the implementation and list the files changed.
+
+
+AGENT OUTPUT:
+
+1. Created services/driver_service.py.
+
+2. Implemented get_driver_trips() to retrieve trips
+   assigned to a particular driver.
+
+3. Implemented update_trip_status() to update trip
+   status and record delivery details.
+
+4. Added validation to prevent invalid status changes.
+
+5. Added authorization checks to ensure drivers can
+   update only their assigned trips.
+
+6. Used parameterized SQL queries to prevent SQL
+   injection.
+
+FILES TO BE CREATED OR MODIFIED:
+- services/driver_service.py
+- app.py
+- templates/driver_trips.html
+- templates/update_trip.html
+
+IMPLEMENTATION STATUS:
+Driver service code prepared. Flask integration pending.
+
+
+

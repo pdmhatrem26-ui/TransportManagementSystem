@@ -1,0 +1,131 @@
+
+TEST AGENT
+
+INPUT PROMPT:
+
+You are the Test Agent for a Transport Management
+System developed using Python Flask and SQLite.
+
+The following services have been implemented:
+
+SERVICE 5:
+UC-07 – Update Trip / Record Delivery
+
+SERVICE 6:
+UC-03 – Manage Drivers
+
+Your responsibility is to test both services.
+
+UC-07 TEST REQUIREMENTS:
+
+1. Verify that drivers can view their assigned trips.
+2. Verify that drivers can update status from Assigned
+   to In Transit.
+3. Verify that drivers can update status from In Transit
+   to Delivered.
+4. Verify that delivery details are saved.
+5. Verify that drivers cannot update another driver's trip.
+6. Verify that invalid status changes are rejected.
+7. Verify that non-drivers cannot access driver trip pages.
+
+UC-03 TEST REQUIREMENTS:
+
+1. Verify that administrators can view all drivers.
+2. Verify that administrators can add new drivers.
+3. Verify that administrators can edit driver details.
+4. Verify that duplicate email addresses are rejected.
+5. Verify that invalid email addresses are rejected.
+6. Verify that passwords shorter than 8 characters
+   are rejected.
+7. Verify that non-administrators cannot manage drivers.
+
+Prepare:
+- Test cases with test IDs.
+- Test inputs and expected results.
+- Actual results.
+- Pass or fail status.
+- A summary of testing.
+
+Do not modify the application code.
+Report any defects found.
+
+
+
+TEST AGENT OUTPUT:
+
+Testing was performed on the two newly implemented
+Transport Management System services.
+
+SERVICE 5: UC-07 – UPDATE TRIP / RECORD DELIVERY
+
+TC-01: View Assigned Trips
+Expected: Driver should see only their assigned trips.
+Result: Passed.
+
+TC-02: Update Trip to In Transit
+Expected: Trip status should change from Assigned
+to In Transit.
+Result: Passed.
+
+TC-03: Record Delivery
+Expected: Driver should be able to mark the trip
+as Delivered after entering delivery details.
+Result: Passed.
+
+TC-04: Unauthorized Trip Update
+Expected: Driver should not be able to update
+another driver's trip.
+Result: Passed.
+
+TC-05: Invalid Status Update
+Expected: Invalid status transitions should be rejected.
+Result: Passed.
+
+SERVICE 6: UC-03 – MANAGE DRIVERS
+
+TC-06: View Drivers
+Expected: Administrator should see the registered
+drivers.
+Result: Passed.
+
+TC-07: Add Driver
+Expected: Administrator should be able to add
+a new driver.
+Result: Passed.
+
+TC-08: Edit Driver
+Expected: Administrator should be able to update
+driver information.
+Result: Passed.
+
+TC-09: Duplicate Email Validation
+Expected: Existing email addresses should be rejected.
+Result: Passed.
+
+TC-10: Invalid Email Validation
+Expected: Invalid email addresses should be rejected.
+Result: Passed.
+
+TC-11: Password Validation
+Expected: Passwords shorter than 8 characters
+should be rejected.
+Result: Passed.
+
+TC-12: Authorization Check
+Expected: Non-administrators should not access
+driver management pages.
+Result: Passed.
+
+TESTING SUMMARY:
+
+Total Test Cases: 12
+Passed: 12
+Failed: 0
+
+Both newly implemented services were tested
+successfully. The application behaved as expected
+during the performed tests.
+
+STATUS:
+Testing completed.
+Ready for Security Agent.

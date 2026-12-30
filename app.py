@@ -21,6 +21,18 @@ from services.assignment_service import (
 )
 from services.tracking_service import get_customer_trips
 
+from services.driver_service import (
+    get_driver_trips,
+    update_trip_status
+)
+
+from services.driver_management_service import (
+    get_all_registered_drivers,
+    add_driver,
+    get_driver_by_id,
+    update_driver
+)
+
 app = Flask(__name__)
 app.config.from_object(Config)
 
@@ -253,6 +265,142 @@ def track_trips():
     return render_template(
         "track_trips.html",
         trips=trips
+    )
+
+
+# UC-07: DRIVER TRIPS
+@app.route("/driver-trips")
+@login_required
+@role_required("driver")
+def driver_trips():
+
+    trips = get_driver_trips(session["user_id"])
+
+    return render_template(
+        "driver_trips.html",
+        trips=trips
+    )
+
+
+# UC-07: UPDATE TRIP / RECORD DELIVERY
+@app.route("/update-trip/<int:trip_id>", methods=["GET", "POST"])
+@login_required
+@role_required("driver")
+def update_trip(trip_id):
+
+    # Get trips belonging to the logged-in driver
+    trips = get_driver_trips(session["user_id"])
+
+    # Find the requested trip
+    trip = next(
+        (item for item in trips if item["id"] == trip_id),
+        None
+    )
+
+    if not trip:
+        flash("Trip not found or access denied.")
+        return redirect(url_for("driver_trips"))
+
+    if request.method == "POST":
+
+        new_status = request.form.get("status", "").strip()
+        delivery_details = request.form.get(
+            "delivery_details", ""
+        ).strip()
+
+        success, message = update_trip_status(
+            session["user_id"],
+            trip_id,
+            new_status,
+            delivery_details
+        )
+
+        if success:
+            flash(message)
+            return redirect(url_for("driver_trips"))
+
+        flash(message)
+
+    return render_template(
+        "update_trip.html",
+        trip=trip
+    )
+
+
+
+# UC-03: MANAGE DRIVERS
+@app.route("/manage-drivers")
+@login_required
+@role_required("admin")
+def manage_drivers():
+
+    drivers = get_all_registered_drivers()
+
+    return render_template(
+        "manage_drivers.html",
+        drivers=drivers
+    )
+
+
+# UC-03: ADD DRIVER
+@app.route("/add-driver", methods=["GET", "POST"])
+@login_required
+@role_required("admin")
+def add_new_driver():
+
+    if request.method == "POST":
+
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip()
+        password = request.form.get("password", "")
+
+        success, message = add_driver(
+            name,
+            email,
+            password
+        )
+
+        flash(message)
+
+        if success:
+            return redirect(url_for("manage_drivers"))
+
+    return render_template("add_driver.html")
+
+
+# UC-03: EDIT DRIVER
+@app.route("/edit-driver/<int:driver_id>", methods=["GET", "POST"])
+@login_required
+@role_required("admin")
+def edit_driver(driver_id):
+
+    driver = get_driver_by_id(driver_id)
+
+    if not driver:
+        flash("Driver not found.")
+        return redirect(url_for("manage_drivers"))
+
+    if request.method == "POST":
+
+        name = request.form.get("name", "").strip()
+        email = request.form.get("email", "").strip()
+        password = request.form.get("password", "")
+
+        success, message = update_driver(
+            driver_id,
+            name,
+            email,
+            password
+        )
+
+        flash(message)
+
+        if success:
+            return redirect(url_for("manage_drivers"))
+
+    return render_template(
+        "edit_driver.html",
+        driver=driver
     )
 
 # ==========================================
